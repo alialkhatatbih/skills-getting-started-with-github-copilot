@@ -26,8 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
           <p><strong>Current Participants:</strong></p>
-          <ul style="list-style: none; padding-left: 0; margin-bottom: 10px;">
-            ${details.participants.length > 0 ? details.participants.map(email => `<li style="display: flex; justify-content: space-between; align-items: center;">${email} <span class="delete-icon" data-activity="${name}" data-email="${email}" style="cursor: pointer;">❌</span></li>`).join('') : '<li>No participants yet</li>'}
+          <ul class="participant-list">
+            ${details.participants.length > 0 ? details.participants.map(email => `<li class="participant-item">${email} <button type="button" class="delete-icon" data-activity="${name}" data-email="${email}">❌</button></li>`).join('') : '<li class="participant-item">No participants yet</li>'}
           </ul>
         `;
 
