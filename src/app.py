@@ -115,3 +115,27 @@ def signup_for_activity(activity_name: str, email: str):
     else:
         raise HTTPException(status_code=409, detail="Student already signed up for this activity")
     return {"message": f"Signed up {email} for {activity_name}"}
+
+
+@app.delete("/activities/{activity_name}/signup")
+def unregister_from_activity(activity_name: str, email: str):
+    """
+    Unregister a student from an activity.
+    Parameters:
+        activity_name (str): Name of the activity to unregister from.
+        email (str): Email address of the student.
+    Raises:
+        HTTPException: 404 if the activity does not exist or student is not signed up.
+    Returns:
+        dict: Confirmation message that the student was unregistered.
+    """
+    if activity_name not in activities:
+        raise HTTPException(status_code=404, detail="Activity not found")
+
+    activity = activities[activity_name]
+
+    if email not in activity["participants"]:
+        raise HTTPException(status_code=404, detail="Student not signed up for this activity")
+
+    activity["participants"].remove(email)
+    return {"message": f"Unregistered {email} from {activity_name}"}
